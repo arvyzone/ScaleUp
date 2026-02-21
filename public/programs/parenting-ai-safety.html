@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parenting & AI Safety - ScaleUp.ai</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+    <header class="su-header">
+        <div class="container su-nav">
+            <a href="/" class="su-logo">ScaleUp.ai</a>
+            <nav class="su-nav-links">
+                <a href="/#about">About Us</a>
+                <a href="/#programs">Programs</a>
+                <a href="/#learning-paths">My Learning Path</a>
+                <a href="/#schools">For Schools</a>
+                <a href="/programs/sports-performance.html">Marketplace</a>
+                <a href="/dashboard.html">My Dashboard</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+            <div id="authContainer" class="su-auth-btn"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="su-page-header">
+            <h1 class="su-page-title">Parenting & AI Safety</h1>
+            <p style="font-size: 1.2rem; color: var(--text-light);">Help your child use AI positively and safely.</p>
+        </div>
+
+        <div id="lockedMessage" class="text-center" style="padding: 4rem 0; display: none;">
+            <h2>Please sign in to access these modules.</h2>
+            <button class="btn btn-primary js-open-login">Sign In / Register</button>
+        </div>
+
+        <div id="modulesContainer" class="su-modules-grid">
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m1">Not Started</span>
+                <h3>1. What Is AI and How Is My Child Using It?</h3>
+                <p>Understanding the landscape.</p>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q3" data-module="m1">Mark as Completed</button>
+            </div>
+            <!-- Add remaining 9 modules similarly -->
+        </div>
+    </div>
+
+    <footer class="su-footer">
+        <div class="container">
+            <div class="su-footer-bottom">
+                <p>&copy; 2026 ScaleUp.ai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="su-modal">
+        <div class="su-modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Sign In / Register</h2>
+            <form id="loginForm">
+                <div class="su-form-group">
+                    <label for="userName">Name</label>
+                    <input type="text" id="userName" required placeholder="Enter your name">
+                </div>
+                <div class="su-form-group">
+                    <label for="userRole">I am a...</label>
+                    <select id="userRole">
+                        <option value="Student">Student</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Professional">Professional</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Start Learning</button>
+                    <button type="button" class="btn btn-secondary js-close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="/assets/js/app.js"></script>
+</body>
+</html>

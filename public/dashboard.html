@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - ScaleUp.ai</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+
+    <header class="su-header">
+        <div class="container su-nav">
+            <a href="/" class="su-logo">ScaleUp.ai</a>
+            <nav class="su-nav-links">
+                <a href="/#about">About Us</a>
+                <a href="/#programs">Programs</a>
+                <a href="/#learning-paths">My Learning Path</a>
+                <a href="/#schools">For Schools</a>
+                <a href="/programs/sports-performance.html">Marketplace</a>
+                <a href="/dashboard.html">My Dashboard</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+            <div id="authContainer" class="su-auth-btn"></div>
+        </div>
+    </header>
+
+    <div class="container section">
+        <h1 class="su-page-title">My Dashboard</h1>
+
+        <div id="dashboardContent">
+            <!-- Populated by JS -->
+            <p id="loadingMsg">Loading progress...</p>
+        </div>
+    </div>
+
+    <footer class="su-footer">
+        <div class="container">
+            <div class="su-footer-bottom">
+                <p>&copy; 2026 ScaleUp.ai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal (Reused) -->
+    <div id="loginModal" class="su-modal">
+        <div class="su-modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Sign In / Register</h2>
+            <form id="loginForm">
+                <div class="su-form-group">
+                    <label for="userName">Name</label>
+                    <input type="text" id="userName" required placeholder="Enter your name">
+                </div>
+                <div class="su-form-group">
+                    <label for="userRole">I am a...</label>
+                    <select id="userRole">
+                        <option value="Student">Student</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Professional">Professional</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Start Learning</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/assets/js/app.js"></script>
+    <script>
+        // Dashboard specific logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('scaleup_user'));
+            const container = document.getElementById('dashboardContent');
+            
+            if (!user) {
+                container.innerHTML = `
+                    <div class="text-center" style="padding: 4rem 0;">
+                        <h2>Please sign in to view your dashboard.</h2>
+                        <button class="btn btn-primary js-open-login" style="margin-top: 1rem;">Sign In</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const progress = JSON.parse(localStorage.getItem('scaleup_progress')) || {};
+            
+            const quadrants = [
+                { id: 'q1', title: 'AI & Future Skills', url: '/programs/ai-future-skills-students.html', total: 10 },
+                { id: 'q2', title: 'Cybersecurity & Safety', url: '/programs/cybersecurity-safety-digital-defence.html', total: 10 },
+                { id: 'q3', title: 'Parenting & AI Safety', url: '/programs/parenting-ai-safety.html', total: 10 },
+                { id: 'q4', title: 'Astrology & Self-Discovery', url: '/programs/astrology-tarot-self-discovery.html', total: 10 },
+                { id: 'q5', title: 'Resin Art & DIY', url: '/programs/resin-art-creative-diy.html', total: 10 },
+                { id: 'q6', title: 'Sports & Performance', url: '/programs/sports-performance.html', total: 10 },
+                { id: 'q7', title: 'Information Technology', url: '/programs/information-technology.html', total: 0 },
+                { id: 'q8', title: 'Other Products & Services', url: '/programs/other-products-services.html', total: 0 }
+            ];
+
+            let html = '<div class="su-quadrants-grid">';
+            
+            quadrants.forEach(q => {
+                const qProgress = progress[q.id] || {};
+                const completed = Object.values(qProgress).filter(s => s === 'completed').length;
+                const percent = q.total > 0 ? Math.round((completed / q.total) * 100) : 0;
+
+                html += `
+                    <div class="su-quadrant-card">
+                        <h3 class="su-quadrant-title">${q.title}</h3>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                                <span>Progress</span>
+                                <span>${completed}/${q.total} Modules</span>
+                            </div>
+                            <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div style="background: var(--primary-color); width: ${percent}%; height: 100%;"></div>
+                            </div>
+                        </div>
+                        <a href="${q.url}" class="btn btn-secondary" style="text-align: center; margin-top: auto;">${q.total > 0 ? 'Continue Learning' : 'Coming Soon'}</a>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        });
+    </script>
+</body>
+</html>

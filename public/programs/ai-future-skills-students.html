@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Future Skills - ScaleUp.ai</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+
+    <header class="su-header">
+        <div class="container su-nav">
+            <a href="/" class="su-logo">ScaleUp.ai</a>
+            <nav class="su-nav-links">
+                <a href="/#about">About Us</a>
+                <a href="/#programs">Programs</a>
+                <a href="/#learning-paths">My Learning Path</a>
+                <a href="/#schools">For Schools</a>
+                <a href="/programs/sports-performance.html">Marketplace</a>
+                <a href="/dashboard.html">My Dashboard</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+            <div id="authContainer" class="su-auth-btn"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="su-page-header">
+            <h1 class="su-page-title">AI & Future Ready Skills</h1>
+            <p style="font-size: 1.2rem; color: var(--text-light);">AI/ML/LLM/Gen AI & Agentic AI for kids 10+. Master the tools of tomorrow, today.</p>
+        </div>
+
+        <div id="lockedMessage" class="text-center" style="padding: 4rem 0; display: none;">
+            <h2>Please sign in to access these modules.</h2>
+            <p style="margin-bottom: 2rem;">Join ScaleUp.ai to start your learning journey.</p>
+            <button class="btn btn-primary js-open-login">Sign In / Register</button>
+        </div>
+
+        <div id="modulesContainer" class="su-modules-grid">
+            <!-- Modules will be populated here -->
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m1">Not Started</span>
+                <h3>1. What Is AI, Really?</h3>
+                <p>Understanding the basics of Artificial Intelligence beyond the hype.</p>
+                <ul style="font-size: 0.9rem; color: var(--text-light); margin: 1rem 0; padding-left: 1rem; list-style: disc;">
+                    <li>Define AI vs Traditional Code</li>
+                    <li>Activity: Spot AI in daily life</li>
+                </ul>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q1" data-module="m1">Mark as Completed</button>
+            </div>
+
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m2">Not Started</span>
+                <h3>2. Where Does AI Learn From?</h3>
+                <p>How machine learning models are trained on data.</p>
+                <ul style="font-size: 0.9rem; color: var(--text-light); margin: 1rem 0; padding-left: 1rem; list-style: disc;">
+                    <li>Training Data & Labels</li>
+                    <li>Activity: Train a simple model (Teachable Machine)</li>
+                </ul>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q1" data-module="m2">Mark as Completed</button>
+            </div>
+
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m3">Not Started</span>
+                <h3>3. Good Uses vs Problematic Uses</h3>
+                <p>Ethical considerations in AI deployment.</p>
+                <ul style="font-size: 0.9rem; color: var(--text-light); margin: 1rem 0; padding-left: 1rem; list-style: disc;">
+                    <li>AI for Good examples</li>
+                    <li>Deepfakes & Misuse</li>
+                </ul>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q1" data-module="m3">Mark as Completed</button>
+            </div>
+
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m4">Not Started</span>
+                <h3>4. Talking to AI: Prompts That Work</h3>
+                <p>The art of Prompt Engineering.</p>
+                <ul style="font-size: 0.9rem; color: var(--text-light); margin: 1rem 0; padding-left: 1rem; list-style: disc;">
+                    <li>Context, Instruction, Format</li>
+                    <li>Activity: Refine a prompt</li>
+                </ul>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q1" data-module="m4">Mark as Completed</button>
+            </div>
+
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m5">Not Started</span>
+                <h3>5. AI Hallucinations & Fact‑Checking</h3>
+                <p>Why AI lies and how to verify information.</p>
+                <ul style="font-size: 0.9rem; color: var(--text-light); margin: 1rem 0; padding-left: 1rem; list-style: disc;">
+                    <li>Understanding prediction vs knowledge</li>
+                    <li>Verification strategies</li>
+                </ul>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q1" data-module="m5">Mark as Completed</button>
+            </div>
+
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m6">Not Started</span>
+                <h3>6. Keeping Your Data Safe With AI</h3>
+                <p>Privacy when using LLMs.</p>
+                <ul style="font-size: 0.9rem; color: var(--text-light); margin: 1rem 0; padding-left: 1rem; list-style: disc;">
+                    <li>What not to share</li>
+                    <li>Opt-out settings</li>
+                </ul>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q1" data-module="m6">Mark as Completed</button>
+            </div>
+
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m7">Not Started</span>
+                <h3>7. Using AI for Schoolwork</h3>
+                <p>Productivity without plagiarism.</p>
+                <ul style="font-size: 0.9rem; color: var(--text-light); margin: 1rem 0; padding-left: 1rem; list-style: disc;">
+                    <li>Brainstorming & Outlining</li>
+                    <li>Citation rules</li>
+                </ul>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q1" data-module="m7">Mark as Completed</button>
+            </div>
+
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m8">Not Started</span>
+                <h3>8. Build Your First AI Study Buddy</h3>
+                <p>No-code project to create a helper bot.</p>
+                <ul style="font-size: 0.9rem; color: var(--text-light); margin: 1rem 0; padding-left: 1rem; list-style: disc;">
+                    <li>System instructions</li>
+                    <li>Activity: Create a quiz bot</li>
+                </ul>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q1" data-module="m8">Mark as Completed</button>
+            </div>
+
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m9">Not Started</span>
+                <h3>9. Bias, Fairness and Inclusion</h3>
+                <p>How bias creeps into algorithms.</p>
+                <ul style="font-size: 0.9rem; color: var(--text-light); margin: 1rem 0; padding-left: 1rem; list-style: disc;">
+                    <li>Identifying bias</li>
+                    <li>Inclusive design</li>
+                </ul>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q1" data-module="m9">Mark as Completed</button>
+            </div>
+
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m10">Not Started</span>
+                <h3>10. Designing Your Healthy AI Rules</h3>
+                <p>Creating a personal manifesto for AI use.</p>
+                <ul style="font-size: 0.9rem; color: var(--text-light); margin: 1rem 0; padding-left: 1rem; list-style: disc;">
+                    <li>Balance & Wellbeing</li>
+                    <li>Future outlook</li>
+                </ul>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q1" data-module="m10">Mark as Completed</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="su-footer">
+        <div class="container">
+            <div class="su-footer-bottom">
+                <p>&copy; 2026 ScaleUp.ai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="su-modal">
+        <div class="su-modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Sign In / Register</h2>
+            <form id="loginForm">
+                <div class="su-form-group">
+                    <label for="userName">Name</label>
+                    <input type="text" id="userName" required placeholder="Enter your name">
+                </div>
+                <div class="su-form-group">
+                    <label for="userRole">I am a...</label>
+                    <select id="userRole">
+                        <option value="Student">Student</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Professional">Professional</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Start Learning</button>
+                    <button type="button" class="btn btn-secondary js-close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/assets/js/app.js"></script>
+</body>
+</html>

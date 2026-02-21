@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports & Performance - ScaleUp.ai</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+    <header class="su-header">
+        <div class="container su-nav">
+            <a href="/" class="su-logo">ScaleUp.ai</a>
+            <nav class="su-nav-links">
+                <a href="/#about">About Us</a>
+                <a href="/#programs">Programs</a>
+                <a href="/#learning-paths">My Learning Path</a>
+                <a href="/#schools">For Schools</a>
+                <a href="/programs/sports-performance.html">Marketplace</a>
+                <a href="/dashboard.html">My Dashboard</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+            <div id="authContainer" class="su-auth-btn"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="su-page-header">
+            <h1 class="su-page-title">Sports & Performance</h1>
+            <p style="font-size: 1.2rem; color: var(--text-light);">Train smarter with guided skills and curated gear for Badminton, Swimming, Tennis, and Cricket.</p>
+        </div>
+
+        <div id="lockedMessage" class="text-center" style="padding: 4rem 0; display: none;">
+            <h2>Please sign in to access training modules.</h2>
+            <p style="margin-bottom: 2rem;">The Store is open to everyone below.</p>
+            <button class="btn btn-primary js-open-login">Sign In / Register</button>
+        </div>
+
+        <!-- Learning Modules -->
+        <div id="modulesContainer" class="su-modules-grid" style="margin-bottom: 4rem;">
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m1">Not Started</span>
+                <h3>1. Core Technique Fundamentals</h3>
+                <p>Mastering the basics of your sport.</p>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q6" data-module="m1">Mark as Completed</button>
+            </div>
+            <div class="su-module-card">
+                <span class="su-module-badge js-badge" data-module="m2">Not Started</span>
+                <h3>2. Warm-ups & Injury Prevention</h3>
+                <p>Essential routines to stay safe.</p>
+                <button class="btn btn-primary js-mark-complete" data-quadrant="q6" data-module="m2">Mark as Completed</button>
+            </div>
+            <!-- Add more modules as needed -->
+        </div>
+
+        <!-- Store Section -->
+        <div id="storeContainer" class="section" style="border-top: 1px solid var(--border-color);">
+            <h2 style="margin-bottom: 2rem;">Sports Gear & Accessories</h2>
+            
+            <div class="su-store-filters">
+                <button class="su-filter-btn active js-filter-btn" data-category="All">All</button>
+                <button class="su-filter-btn js-filter-btn" data-category="Badminton">Badminton</button>
+                <button class="su-filter-btn js-filter-btn" data-category="Swimming">Swimming</button>
+                <button class="su-filter-btn js-filter-btn" data-category="Tennis">Tennis</button>
+                <button class="su-filter-btn js-filter-btn" data-category="Cricket">Cricket</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 350px; gap: 2rem; align-items: start;">
+                <!-- Products Grid -->
+                <div id="productsGrid" class="su-modules-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
+                    <!-- Populated by store.js -->
+                    <p>Loading products...</p>
+                </div>
+
+                <!-- Cart Panel -->
+                <div class="su-cart-panel">
+                    <h3 style="margin-bottom: 1rem;">Your Cart</h3>
+                    <div id="cartItems" style="margin-bottom: 1.5rem; max-height: 300px; overflow-y: auto;">
+                        <p>Your cart is empty.</p>
+                    </div>
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem;">
+                            <span>Total</span>
+                            <span id="cartTotal">$0.00</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <button id="checkoutStripe" class="btn btn-primary" style="width: 100%;">Pay with Card (Stripe)</button>
+                        <button id="checkoutRazorpay" class="btn btn-secondary" style="width: 100%; border-color: #3399cc; color: #3399cc;">Pay with Razorpay (India)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="su-footer">
+        <div class="container">
+            <div class="su-footer-bottom">
+                <p>&copy; 2026 ScaleUp.ai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="su-modal">
+        <div class="su-modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Sign In / Register</h2>
+            <form id="loginForm">
+                <div class="su-form-group">
+                    <label for="userName">Name</label>
+                    <input type="text" id="userName" required placeholder="Enter your name">
+                </div>
+                <div class="su-form-group">
+                    <label for="userRole">I am a...</label>
+                    <select id="userRole">
+                        <option value="Student">Student</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Professional">Professional</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Start Learning</button>
+                    <button type="button" class="btn btn-secondary js-close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/assets/js/app.js"></script>
+    <script src="/assets/js/store.js"></script>
+</body>
+</html>
